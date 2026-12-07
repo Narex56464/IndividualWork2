@@ -1,57 +1,126 @@
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Моя страница</title>
-    <link rel="stylesheet" href="style.css">
-</head>
-<body>
-    <header class="header">
-        <div class="container header__inner">
-            <a href="#" class="logo">MySite</a>
-            <nav class="nav">
-                <a href="#about">О нас</a>
-                <a href="#services">Услуги</a>
-                <a href="#contacts">Контакты</a>
-            </nav>
-        </div>
-    </header>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
-    <main>
-        <section class="hero">
-            <div class="container">
-                <h1>Добро пожаловать</h1>
-                <p>Это простая адаптивная страница для старта.</p>
-                <a href="#services" class="btn">Подробнее</a>
-            </div>
-        </section>
+body {
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+    color: #222;
+}
 
-        <section class="section" id="services">
-            <div class="container">
-                <h2>Услуги</h2>
-                <div class="cards">
-                    <article class="card">
-                        <h3>Первая</h3>
-                        <p>Краткое описание первой услуги.</p>
-                    </article>
-                    <article class="card">
-                        <h3>Вторая</h3>
-                        <p>Краткое описание второй услуги.</p>
-                    </article>
-                    <article class="card">
-                        <h3>Третья</h3>
-                        <p>Краткое описание третьей услуги.</p>
-                    </article>
-                </div>
-            </div>
-        </section>
-    </main>
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
 
-    <footer class="footer" id="contacts">
-        <div class="container">
-            <p>© 2026 MySite. Все права защищены.</p>
-        </div>
-    </footer>
-</body>
-</html>
+.header {
+    background: #1f2937;
+    color: #fff;
+}
+
+.header__inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 64px;
+}
+
+.logo {
+    color: #fff;
+    font-size: 24px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.nav a {
+    color: #fff;
+    text-decoration: none;
+    margin-left: 20px;
+}
+
+.nav a:hover {
+    color: #38bdf8;
+}
+
+.hero {
+    background: linear-gradient(135deg, #0ea5e9, #6366f1);
+    color: #fff;
+    text-align: center;
+    padding: 100px 0;
+}
+
+.hero h1 {
+    font-size: 42px;
+    margin-bottom: 16px;
+}
+
+.hero p {
+    margin-bottom: 24px;
+}
+
+.btn {
+    display: inline-block;
+    background: #fff;
+    color: #1f2937;
+    padding: 12px 28px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: transform 0.2s;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+}
+
+.section {
+    padding: 60px 0;
+}
+
+.section h2 {
+    text-align: center;
+    margin-bottom: 32px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.card {
+    padding: 24px;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.card h3 {
+    margin-bottom: 8px;
+}
+
+.footer {
+    background: #1f2937;
+    color: #fff;
+    text-align: center;
+    padding: 24px 0;
+}
+
+@media (max-width: 768px) {
+    .cards {
+        grid-template-columns: 1fr;
+    }
+
+    .header__inner {
+        flex-direction: column;
+        height: auto;
+        padding: 12px 0;
+    }
+
+    .hero h1 {
+        font-size: 30px;
+    }
+}
