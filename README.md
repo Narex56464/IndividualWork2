@@ -1,126 +1,38 @@
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-body {
-    font-family: Arial, sans-serif;
-    line-height: 1.6;
-    color: #222;
-}
-
-.container {
-    max-width: 1100px;
-    margin: 0 auto;
-    padding: 0 20px;
-}
-
-.header {
-    background: #1f2937;
-    color: #fff;
-}
-
-.header__inner {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    height: 64px;
-}
-
-.logo {
-    color: #fff;
-    font-size: 24px;
-    font-weight: bold;
-    text-decoration: none;
-}
-
-.nav a {
-    color: #fff;
-    text-decoration: none;
-    margin-left: 20px;
-}
-
-.nav a:hover {
-    color: #38bdf8;
-}
-
-.hero {
-    background: linear-gradient(135deg, #0ea5e9, #6366f1);
-    color: #fff;
-    text-align: center;
-    padding: 100px 0;
-}
-
-.hero h1 {
-    font-size: 42px;
-    margin-bottom: 16px;
-}
-
-.hero p {
-    margin-bottom: 24px;
-}
-
-.btn {
-    display: inline-block;
-    background: #fff;
-    color: #1f2937;
-    padding: 12px 28px;
-    border-radius: 6px;
-    text-decoration: none;
-    font-weight: bold;
-    transition: transform 0.2s;
-}
-
-.btn:hover {
-    transform: translateY(-2px);
-}
-
-.section {
-    padding: 60px 0;
-}
-
-.section h2 {
-    text-align: center;
-    margin-bottom: 32px;
-}
-
-.cards {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 24px;
-}
-
-.card {
-    padding: 24px;
-    border: 1px solid #e5e7eb;
-    border-radius: 10px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
-}
-
-.card h3 {
-    margin-bottom: 8px;
-}
-
-.footer {
-    background: #1f2937;
-    color: #fff;
-    text-align: center;
-    padding: 24px 0;
-}
-
-@media (max-width: 768px) {
-    .cards {
-        grid-template-columns: 1fr;
-    }
-
-    .header__inner {
-        flex-direction: column;
-        height: auto;
-        padding: 12px 0;
-    }
-
-    .hero h1 {
-        font-size: 30px;
-    }
-}
+Для мониторинга используются Prometheus, node_exporter, postgres_exporter и Grafana. Доступность проверяет Uptime Kuma. Оповещения уходят в Telegram или на почту, а критичные ещё и по SMS или звонком.
+Действия инженера при инциденте:
+Принять алерт в течение 15 минут и зафиксировать время.
+Определить уровень: P1 (сервис недоступен), P2 (деградация), P3 (предупреждение).
+Провести диагностику: состояние контейнеров, логи, диск, нагрузка.
+Выполнить типовые меры: перезапуск контейнера, очистка логов, перезапуск воркеров, увеличение ресурсов.
+Если сервис не восстановлен за 30 минут, запустить процедуру восстановления из раздела 2.
+Оповестить пользователей и руководство.
+После устранения составить отчёт: причина, длительность простоя, меры профилактики.
+Плановые работы. Бэкапы проверяются ежедневно, метрики просматриваются и ОС обновляется еженедельно. Тестовое восстановление и ревизия доступов проводятся ежемесячно.
+4. Чек-лист приёмки площадки
+Доступ и безопасность
+�Вход по SSH только по ключам, парольная аутентификация отключена.
+�Вход под root запрещён, создан отдельный пользователь с sudo.
+�Установлен fail2ban.
+�Фаервол открывает только порты 22, 80 и 443, а порты PostgreSQL и Redis закрыты снаружи.
+�Включены автоматические обновления безопасности.
+Контейнеры и сервисы
+�Docker включён в автозапуск, у контейнеров задано restart: unless-stopped.
+�После перезагрузки сервера все контейнеры поднимаются сами, проверено тестовым reboot.
+�Healthcheck настроен для приложения, БД и Redis.
+SSL и Nginx
+�Сертификат выпущен, HTTP перенаправляется на HTTPS.
+�Автопродление настроено и проверено командой certbot renew --dry-run.
+�Конфигурация Nginx проходит nginx -t.
+Логи и диск
+�Ротация логов настроена для Nginx, приложения и Docker (max-size, max-file).
+�На диске достаточно свободного места.
+Бэкапы и мониторинг
+�Автоматический бэкап работает по расписанию, тестовое восстановление выполнено успешно.
+�Мониторинг и алерты настроены, тестовое уведомление дошло.
+Соответствие требованиям
+�Сервер находится в ЦОД на территории РФ, у провайдера есть подтверждение соответствия 152-ФЗ.
+�Время синхронизируется (chrony), часовой пояс задан.
+�Документация обновлена: схема, доступы, контакты, регламенты.
+Заключение
+Предложенная схема переводит модуль на новый VPS в России. Она закрывает требования по 152-ФЗ, RTO 1 час и RPO 24 часа. Автоматические бэкапы, мониторинг с чёткими порогами и чек-лист приёмки снижают риск простоев и делают поддержку воспроизводимой.
+Выберите формат для сдачи: могу оформить этот текст в виде документа Word или PDF.
