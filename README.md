@@ -1,13 +1,43 @@
-* { box-sizing: border-box; }
-body { margin: 0; font-family: Arial, sans-serif; color: #222; background: #f5f7fa; line-height: 1.6; }
-header { background: #2b3a67; color: #fff; padding: 20px 40px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; }
-nav a { color: #fff; margin-left: 20px; text-decoration: none; }
-nav a:hover { text-decoration: underline; }
-main { max-width: 900px; margin: 30px auto; padding: 0 20px; }
-.hero { text-align: center; padding: 50px 0; }
-.btn { display: inline-block; background: #e07a5f; color: #fff; padding: 10px 24px; border: 0; border-radius: 6px; text-decoration: none; cursor: pointer; }
-.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
-.card { background: #fff; padding: 20px; border-radius: 8px; box-shadow: 0 2px 6px rgba(0,0,0,.1); }
-form label { display: block; margin-bottom: 12px; }
-input, textarea { width: 100%; padding: 8px; margin-top: 4px; }
-footer { text-align: center; padding: 20px; color: #777; }
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Главная — Моё портфолио</title>
+  <link rel="stylesheet" href="css/style.css">
+
+  <!-- Яндекс.Метрика: замените XXXXXXXX на номер своего счётчика -->
+  <script type="text/javascript">
+    (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+    m[i].l=1*new Date();k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
+    (window,document,"script","https://mc.yandex.ru/metrika/tag.js","ym");
+    ym(XXXXXXXX,"init",{clickmap:true,trackLinks:true,accurateTrackBounce:true,webvisor:true});
+  </script>
+</head>
+<body>
+  <header>
+    <h1>Портфолио: Иван Иванов</h1>
+    <nav>
+      <a href="index.html">Главная</a>
+      <a href="about.html">О нас</a>
+      <a href="contacts.html">Контакты</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h2>Привет! Я веб-разработчик</h2>
+      <p>Создаю сайты и занимаюсь технической поддержкой веб-приложений.</p>
+      <a class="btn" href="contacts.html">Связаться со мной</a>
+    </section>
+
+    <section class="cards">
+      <div class="card"><h3>Вёрстка</h3><p>HTML, CSS, адаптивные макеты.</p></div>
+      <div class="card"><h3>Поддержка</h3><p>Мониторинг, обновления, резервное копирование.</p></div>
+      <div class="card"><h3>Аналитика</h3><p>Настройка Яндекс.Метрики и отчёты.</p></div>
+    </section>
+  </main>
+
+  <footer>© 2026 Иван Иванов</footer>
+</body>
+</html>
